@@ -1,10 +1,12 @@
 package com.floriancenko.pglectura.service;
 
+import com.floriancenko.pglectura.dto.LoginRequest;
 import com.floriancenko.pglectura.dto.RegisterRequest;
 import com.floriancenko.pglectura.dto.UserResponse;
 import com.floriancenko.pglectura.exception.DuplicateResourceException;
 import com.floriancenko.pglectura.model.User;
 import com.floriancenko.pglectura.repository.UserRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,12 +20,12 @@ public class UserService {
 
     public UserResponse register(RegisterRequest registerRequest) {
         String email = registerRequest.getEmail().trim().toLowerCase();
-        if(userRepository.existsByEmail(email)) {
+        if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException("Email already exists");
         }
 
         String username = registerRequest.getUsername().trim().toLowerCase();
-        if(userRepository.existsByUsername(username)) {
+        if (userRepository.existsByUsername(username)) {
             throw new DuplicateResourceException("Username already exists");
         }
 
@@ -39,4 +41,5 @@ public class UserService {
         userResponse.setCreatedAt(savedUser.getCreatedAt());
         return userResponse;
     }
+
 }
