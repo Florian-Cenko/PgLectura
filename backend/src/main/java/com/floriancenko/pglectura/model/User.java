@@ -2,6 +2,7 @@ package com.floriancenko.pglectura.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Generated;
 
 import java.time.Instant;
 
@@ -26,6 +27,7 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Generated
     @Column(insertable = false, updatable = false)
     private Instant createdAt;
 }

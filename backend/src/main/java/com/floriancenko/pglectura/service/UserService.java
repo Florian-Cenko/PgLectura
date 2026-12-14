@@ -2,6 +2,7 @@ package com.floriancenko.pglectura.service;
 
 import com.floriancenko.pglectura.dto.RegisterRequest;
 import com.floriancenko.pglectura.dto.UserResponse;
+import com.floriancenko.pglectura.exception.DuplicateResourceException;
 import com.floriancenko.pglectura.model.User;
 import com.floriancenko.pglectura.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,12 +19,12 @@ public class UserService {
     public UserResponse register(RegisterRequest registerRequest) {
         String email = registerRequest.getEmail().trim().toLowerCase();
         if(userRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("Email already exists");
+            throw new DuplicateResourceException("Email already exists");
         }
 
         String username = registerRequest.getUsername().trim().toLowerCase();
         if(userRepository.existsByUsername(username)) {
-            throw new IllegalArgumentException("Username already exists");
+            throw new DuplicateResourceException("Username already exists");
         }
 
         User user = new User();
